@@ -100,7 +100,7 @@ def leaves():
     if end < start or not str(data.get("reason", "")).strip():
         return error("Valid date range and reason required")
     try:
-        cur = db().execute("INSERT INTO leaves(employee_id,start_date,end_date,reason) VALUES(?,?,?,?,?)", (employee_id, str(start), str(end), str(data["reason"]).strip(), "Pending"))
+        cur = db().execute("INSERT INTO leaves(employee_id,start_date,end_date,reason) VALUES(?,?,?,?)", (employee_id, str(start), str(end), str(data["reason"]).strip()))
         db().commit()
     except sqlite3.IntegrityError:
         return error("Employee not found", 404)
